@@ -67,42 +67,33 @@ void playerMove(char board[3][3]){
 }   
 
 char checkWinner(char board[3][3]) {
-    // 1. Sprawdzanie wierszy (poziomo)
     for (int i = 0; i < 3; i++) {
         if (board[i][0] != ' ' && board[i][0] == board[i][1] && board[i][1] == board[i][2]) {
-            return board[i][0]; // Zwraca 'X' lub 'O' w zależności od tego, kto zapełnił linię
+            return board[i][0]; 
         }
     }
 
-    // 2. Sprawdzanie kolumn (pionowo)
     for (int i = 0; i < 3; i++) {
         if (board[0][i] != ' ' && board[0][i] == board[1][i] && board[1][i] == board[2][i]) {
             return board[0][i];
         }
     }
 
-    // 3. Sprawdzanie przekątnych (skosy)
-    // Skos od lewej do prawej (\)
     if (board[0][0] != ' ' && board[0][0] == board[1][1] && board[1][1] == board[2][2]) {
         return board[0][0];
     }
-    // Skos od prawej do lewej (/)
+
     if (board[0][2] != ' ' && board[0][2] == board[1][1] && board[1][1] == board[2][0]) {
         return board[0][2];
     }
 
-    // 4. Sprawdzanie remisu
-    // Jeśli kod doszedł tutaj, to znaczy, że nikt nie wygrał. 
-    // Sprawdzamy, czy jest jeszcze chociaż jedno wolne miejsce.
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
             if (board[i][j] == ' ') {
-                return ' '; // Znaleziono wolne miejsce – gramy dalej!
+                return ' '; 
             }
         }
     }
-
-    // Jeśli nie ma wolnych miejsc i nikt nie wygrał -> Remis
     return 'R';
 }
 
@@ -114,11 +105,19 @@ int main(){
     };
     char winner = ' ';
     clearBoard(board);
+    drawBoard(board);
+
     while(winner == ' '){
-        drawBoard(board);
         playerMove(board);
+        drawBoard(board); 
+        winner = checkWinner(board); 
+        
+        if (winner != ' ') 
+                break; 
+        
         botMove(board);
-        checkWinner(board);
+        drawBoard(board); 
+        winner = checkWinner(board); 
     }
     if (winner == 'X') cout << "Wygrales! Gratulacje!" << endl;
     else if (winner == 'O') cout << "Przegrales! Bot byl lepszy." << endl;
